@@ -1,7 +1,3 @@
-# Local Environment
+Diagram to show the infra
 
-# Staging Environment
-
-# Test Environment
-
-# Production Environment
+Explanation of what every thing does
