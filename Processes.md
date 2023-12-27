@@ -6,7 +6,7 @@ Explanation of evert CI job and the process behind it
 
 * Manual
   * Parameters: 
-    * tag
+    * Tag
 
 ## Description
 
@@ -108,28 +108,60 @@ Creates a temporal `Test` environment to deploy the changes and validates the su
 
 ## Trigger
 
+* Manual
+  * Parameters: 
+    * Environment
+      * Default: `Staging`
+
 ## Description
+
+Populate the DB with the required system data in the selected environment
 
 ## Validations
 
+> No validations
+
 ## Actions
+
+* Populate the DB with the required system data 
 
 # Demo User Generation/Update
 
 ## Trigger
 
+* Manual
+  * Parameters: 
+    * Environment
+      * Default: `Staging`
+* Cron
+  * Schedule: Every night at 00:00 Montevideo timezone (UTC-03:00)
+  * Parameters: 
+    * Environment
+      * Default: `Staging`
+
 ## Description
+
+Recreates demo user data
 
 ## Validations
 
+> No validations
+
 ## Actions
+
+* Remove Demo user data
+* Generate Demo user data
 
 # Deploy Smoke Check
 
 ## Trigger
 
+* On Deployment Success
+
 ## Description
+
+Execute a smoke test over the successfully deployed environment
 
 ## Validations
 
-## Actions
+* E2E - Smoke suite on the deployed environment
